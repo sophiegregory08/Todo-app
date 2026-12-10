@@ -1,0 +1,30 @@
+import { TodoItem } from "./todoItem.js";
+export class TodoList {
+  private nextId: number = 1; // we can let TypeScript infer the         type here but we want to be specific
+  private itemMap = new Map<number, TodoItem>();
+
+  constructor(public userName: string, public todoItems: TodoItem[] = []) {
+        todoItems.forEach(item => this.itemMap.set(item.id,item));
+  }
+  addTodo(task: string): number {
+    while (this.getTodoById(this.nextId)) {
+      this.nextId++;
+    }
+    this.itemMap.set(this.nextId, new TodoItem(this.nextId,task));
+      return this.nextId;
+    }
+    getTodoById(id: number): TodoItem | undefined {
+    return this.itemMap.get(id);
+    }
+  
+   getTodoItems(includeComplete: boolean): TodoItem[] {
+    return [...this.itemMap.values()]
+        .filter(item=> includeComplete || !item.complete);
+    }
+    markComplete(id: number, complete: boolean) {
+      const todoItem = this.getTodoById(id);
+      if (todoItem) {
+        todoItem.complete = complete;
+      }
+    }
+  }
