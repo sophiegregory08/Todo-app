@@ -1,4 +1,10 @@
 import { TodoItem } from "./todoItem.js";
+
+type ItemCounts = {
+  total: number,
+  incomplete: number
+}
+
 export class TodoList {
   private nextId: number = 1; // we can let TypeScript infer the         type here but we want to be specific
   private itemMap = new Map<number, TodoItem>();
@@ -34,4 +40,10 @@ export class TodoList {
         }
       })
     }
+     getItemCounts(): ItemCounts {
+    return {
+      total: this.itemMap.size,
+      incomplete: this.getTodoItems(false).length
+    };
+  }
   }

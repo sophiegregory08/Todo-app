@@ -1,11 +1,8 @@
-console.clear;
-console.log("Soph's Awesome Todo List")
-
 import { TodoItem } from "./todoItem.js";
 import { TodoList } from "./todoList.js";
 let todos: TodoItem[] = [
   new TodoItem(1, "Learn TypeScript"), new TodoItem(2, "Play Sun Haven"), new TodoItem(3, "Create Pixel Art for Game"), new TodoItem(4, "Finish Loki", true)];
-let collection: TodoList = new TodoList("Soph", todos);
+let list: TodoList = new TodoList("Jonathan", todos);
 console.clear();
-console.log(`${collection.userName}'s Todo List`);
-collection.getTodoItems(true).forEach(item => item.printDetails());
+console.log(`${list.userName}'s Todo List ` + `(${ list.getItemCounts().incomplete } items to do)`);
+list.getTodoItems(true).forEach(item => item.printDetails());
